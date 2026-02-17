@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 40 30% 4%;
+    --foreground: 40 20% 95%;
+
+    --card: 40 25% 8%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 40 25% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 38 72% 55%;
+    --primary-foreground: 40 30% 4%;
+
+    --secondary: 40 20% 12%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 40 15% 15%;
+    --muted-foreground: 40 15% 60%;
+
+    --accent: 38 72% 55%;
+    --accent-foreground: 40 30% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 40 20% 18%;
+    --input: 40 20% 18%;
+    --ring: 38 72% 55%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(38, 72%, 55%) 0%, hsl(45, 80%, 65%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(40, 30%, 4%) 0%, hsl(40, 25%, 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(40, 25%, 10%) 0%, hsl(40, 25%, 8%) 100%);
+    
+    --shadow-glow: 0 0 30px hsl(38, 72%, 55%, 0.3);
+    --shadow-card: 0 10px 40px hsl(40, 30%, 2%, 0.5);
+
+    --sidebar-background: 40 25% 8%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 38 72% 55%;
+    --sidebar-primary-foreground: 40 30% 4%;
+    --sidebar-accent: 40 20% 12%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 40 20% 18%;
+    --sidebar-ring: 38 72% 55%;
+  }
+
+  .dark {
+    --background: 40 30% 4%;
+    --foreground: 40 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-cairo antialiased;
+    direction: rtl;
+  }
+
+  body.ltr {
+    direction: ltr;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-amber-400 bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
